@@ -1,0 +1,38 @@
+Python Developer
+
+Required Skills
+
+Python
+Core Python
+Object Oriented Programming
+Flask
+Django
+FastAPI
+REST API
+SQL
+MySQL
+PostgreSQL
+SQLite
+Git
+GitHub
+Docker
+Linux
+HTML
+CSS
+JavaScript
+Bootstrap
+JSON
+NumPy
+Pandas
+Matplotlib
+Scikit-learn
+Machine Learning
+Data Structures
+Algorithms
+Problem Solving
+Debugging
+Unit Testing
+API Integration
+Agile Development
+Communication Skills
+Teamwork

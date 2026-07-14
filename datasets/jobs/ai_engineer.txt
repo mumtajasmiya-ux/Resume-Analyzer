@@ -1,0 +1,41 @@
+AI Engineer
+
+Required Skills
+
+Python
+Machine Learning
+Deep Learning
+Artificial Intelligence
+TensorFlow
+Keras
+PyTorch
+Scikit-learn
+NumPy
+Pandas
+OpenCV
+Natural Language Processing
+Computer Vision
+Data Preprocessing
+Feature Engineering
+Model Training
+Model Evaluation
+Neural Networks
+Transformers
+Large Language Models
+Prompt Engineering
+SQL
+MongoDB
+Git
+GitHub
+Docker
+Linux
+REST API
+Flask
+FastAPI
+Cloud Computing
+AWS
+Azure
+Google Cloud
+Problem Solving
+Communication Skills
+Teamwork

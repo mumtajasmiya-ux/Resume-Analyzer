@@ -1,0 +1,34 @@
+Web Developer
+
+Required Skills
+
+HTML
+CSS
+JavaScript
+Bootstrap
+Responsive Design
+React
+Angular
+Vue.js
+Node.js
+Express.js
+Python
+Flask
+PHP
+REST API
+JSON
+AJAX
+MySQL
+MongoDB
+Git
+GitHub
+UI Design
+UX Design
+Authentication
+Session Management
+Website Optimization
+Debugging
+Problem Solving
+Cross Browser Compatibility
+Communication Skills
+Teamwork

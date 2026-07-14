@@ -1,0 +1,30 @@
+Data Analyst
+
+Required Skills
+
+Python
+SQL
+Excel
+Power BI
+Tableau
+Pandas
+NumPy
+Matplotlib
+Seaborn
+Statistics
+Data Visualization
+Data Cleaning
+Data Analysis
+Business Intelligence
+Machine Learning Basics
+Data Mining
+MySQL
+PostgreSQL
+Google Sheets
+Pivot Tables
+Dashboard Development
+Report Generation
+Problem Solving
+Communication Skills
+Critical Thinking
+Presentation Skills

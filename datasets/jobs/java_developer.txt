@@ -1,0 +1,40 @@
+Java Developer
+
+Required Skills
+
+Java
+Core Java
+Advanced Java
+Spring Boot
+Spring MVC
+Hibernate
+JDBC
+Servlet
+JSP
+REST API
+Microservices
+SQL
+MySQL
+Oracle Database
+MongoDB
+Git
+GitHub
+Maven
+Gradle
+JUnit
+HTML
+CSS
+JavaScript
+Bootstrap
+JSON
+XML
+Object Oriented Programming
+Data Structures
+Algorithms
+Exception Handling
+Multithreading
+Debugging
+Problem Solving
+Agile Development
+Communication Skills
+Teamwork

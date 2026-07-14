@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Resume Skill Gap Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        Resume Analyzer
+    </div>
+
+    <nav>
+
+        <a href="/">Home</a>
+
+        <a href="/upload">Upload Resume</a>
+
+        <a href="/about">About</a>
+
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>
+        Smart Resume Skill Gap Analyzer
+    </h1>
+
+    <p>
+        Upload your resume and compare it with your dream job using Machine Learning.
+    </p>
+
+    <a href="/upload" class="btn">
+        Analyze Resume
+    </a>
+
+</section>
+
+<!-- Features Section -->
+
+<section class="features">
+
+    <h2>Our Features</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>📄 Resume Upload</h3>
+            <p>Upload PDF or DOCX resumes for analysis.</p>
+        </div>
+
+        <div class="card">
+            <h3>🧠 Skill Detection</h3>
+            <p>Automatically extract technical and soft skills.</p>
+        </div>
+
+        <div class="card">
+            <h3>📊 Match Score</h3>
+            <p>Compare your resume with your selected job role.</p>
+        </div>
+
+        <div class="card">
+            <h3>🎯 Recommendations</h3>
+            <p>Find missing skills and improve your resume.</p>
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

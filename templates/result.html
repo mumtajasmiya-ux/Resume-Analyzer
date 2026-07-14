@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Resume Skill Gap Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+
+        Smart Resume Skill Gap Analyzer
+
+    </div>
+
+    <nav>
+
+        <a href="/">Home</a>
+
+        <a href="/upload">Upload Resume</a>
+
+        <a href="/about">About</a>
+
+    </nav>
+
+</header>
+
+<div class="dashboard-container">
+
+    <h1 class="dashboard-title">
+
+        AI Resume Analysis Dashboard
+
+    </h1>
+
+    <!-- ================= Job Role ================= -->
+
+    <div class="top-card">
+
+        <h2>Selected Job Role</h2>
+
+        <h1 class="role">
+
+            {{ job_role }}
+
+        </h1>
+
+    </div>
+
+    <!-- ================= Score Cards ================= -->
+
+    <div class="score-grid">
+
+        <div class="score-card">
+
+            <h3>Resume Match Score</h3>
+
+            <div class="circle blue">
+
+                {{ match_score }}%
+
+            </div>
+
+        </div>
+
+        <div class="score-card">
+
+            <h3>ATS Score</h3>
+
+            <div class="circle green">
+
+                {{ ats_score }}%
+
+            </div>
+
+        </div>
+
+        <div class="score-card">
+
+            <h3>Resume Rating</h3>
+
+            {% if ats_score >= 90 %}
+
+                <h2 class="excellent">
+
+                    ⭐⭐⭐⭐⭐
+
+                </h2>
+
+                <p>Excellent Resume</p>
+
+            {% elif ats_score >= 75 %}
+
+                <h2 class="good">
+
+                    ⭐⭐⭐⭐☆
+
+                </h2>
+
+                <p>Good Resume</p>
+
+            {% elif ats_score >= 60 %}
+
+                <h2 class="average">
+
+                    ⭐⭐⭐☆☆
+
+                </h2>
+
+                <p>Average Resume</p>
+
+            {% else %}
+
+                <h2 class="poor">
+
+                    ⭐⭐☆☆☆
+
+                </h2>
+
+                <p>Needs Improvement</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- ================= Statistics ================= -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <h3>Total Skills</h3>
+
+            <h1>
+
+                {{ matched_skills|length + missing_skills|length }}
+
+            </h1>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>Matched Skills</h3>
+
+            <h1>
+
+                {{ matched_skills|length }}
+
+            </h1>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>Missing Skills</h3>
+
+            <h1>
+
+                {{ missing_skills|length }}
+
+            </h1>
+
+        </div>
+
+    </div>
+
+    <!-- ================= Progress ================= -->
+
+    <div class="progress-card">
+
+        <h2>Skill Coverage</h2>
+
+        <div class="progress-bar">
+
+            <div class="progress-fill"
+
+                 style="width: {{ ats_score }}%;">
+
+            </div>
+
+        </div>
+
+        <p>
+
+            {{ ats_score }}% Resume Coverage
+
+        </p>
+
+    </div>
+
+        <!-- ================= Skill Analysis ================= -->
+
+    <div class="analysis-grid">
+
+        <!-- Matched Skills -->
+
+        <div class="analysis-card">
+
+            <h2>✅ Matched Skills</h2>
+
+            {% if matched_skills %}
+
+                {% for skill in matched_skills %}
+
+                    <span class="matched">
+
+                        ✔ {{ skill }}
+
+                    </span>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No matched skills found.</p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Missing Skills -->
+
+        <div class="analysis-card">
+
+            <h2>❌ Missing Skills</h2>
+
+            {% if missing_skills %}
+
+                {% for skill in missing_skills %}
+
+                    <span class="missing">
+
+                        ✖ {{ skill }}
+
+                    </span>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No missing skills found.</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= Resume Section Analysis ================= -->
+
+    <div class="section-card">
+
+        <h2>Resume Section Analysis</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Resume Section</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for section, status in sections.items() %}
+
+                <tr>
+
+                    <td>{{ section }}</td>
+
+                    <td>
+
+                        {% if status %}
+
+                            <span class="present">
+
+                                ✔ Present
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="absent">
+
+                                ✖ Missing
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- ================= AI Recommendation ================= -->
+
+    <div class="recommendation-card">
+
+        <h2>AI Career Recommendations</h2>
+
+        {% if missing_skills %}
+
+            <ul>
+
+                {% for skill in missing_skills %}
+
+                    <li>
+
+                        Learn <strong>{{ skill }}</strong> to improve your resume and increase interview opportunities.
+
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        {% else %}
+
+            <p>
+
+                🎉 Excellent! Your resume already matches the required skills.
+
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ================= Selected Job Description ================= -->
+
+    <div class="resume-card">
+
+        <h2>Selected Job Description</h2>
+
+        <textarea readonly rows="12">
+
+{{ job_description }}
+
+        </textarea>
+
+    </div>
+
+
+    <!-- ================= Original Resume ================= -->
+
+    <div class="resume-card">
+
+        <h2>Original Resume Text</h2>
+
+        <textarea readonly rows="15">
+
+{{ original_text }}
+
+        </textarea>
+
+    </div>
+
+
+    <!-- ================= Cleaned Resume ================= -->
+
+    <div class="resume-card">
+
+        <h2>Processed Resume Text</h2>
+
+        <textarea readonly rows="15">
+
+{{ cleaned_text }}
+
+        </textarea>
+
+    </div>
+
+
+    <!-- ================= Skill Analysis Chart ================= -->
+
+    <div class="chart-card">
+
+        <h2>Resume Skill Analysis</h2>
+
+        <div class="chart-container">
+
+            <canvas id="skillChart"></canvas>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= Analyze Another Resume ================= -->
+
+    <br>
+
+    <center>
+
+        <a href="/upload">
+
+            <button class="analyze-btn">
+
+                Analyze Another Resume
+
+            </button>
+
+        </a>
+
+    </center>
+
+        <!-- ================= Chart JS ================= -->
+
+    <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const ctx = document.getElementById("skillChart");
+
+        if (ctx) {
+
+            new Chart(ctx, {
+
+                type: "doughnut",
+
+                data: {
+
+                    labels: [
+
+                        "Matched Skills",
+
+                        "Missing Skills"
+
+                    ],
+
+                    datasets: [{
+
+                        data: [
+
+                            {{ matched_skills|length }},
+
+                            {{ missing_skills|length }}
+
+                        ],
+
+                        backgroundColor: [
+
+                            "#28a745",
+
+                            "#dc3545"
+
+                        ],
+
+                        hoverBackgroundColor: [
+
+                            "#218838",
+
+                            "#c82333"
+
+                        ],
+
+                        borderColor: "#ffffff",
+
+                        borderWidth: 3
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    cutout: "65%",
+
+                    plugins: {
+
+                        legend: {
+
+                            position: "bottom",
+
+                            labels: {
+
+                                color: "#333",
+
+                                font: {
+
+                                    size: 14,
+
+                                    weight: "bold"
+
+                                }
+
+                            }
+
+                        },
+
+                        title: {
+
+                            display: true,
+
+                            text: "Resume Skill Gap Analysis",
+
+                            font: {
+
+                                size: 18
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+        }
+
+    });
+
+    </script>
+
+</div>
+
+
+
+<!-- ================= Footer ================= -->
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <h3>Smart Resume Skill Gap Analyzer</h3>
+
+        <p>
+
+            AI Powered Resume Analysis using Flask, NLP and Machine Learning
+
+        </p>
+
+        <hr>
+
+        <p>
+
+            © 2026 Final Year Project
+
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Upload Resume</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+Resume Analyzer
+
+</div>
+
+<nav>
+
+<a href="/">Home</a>
+
+<a href="/upload">Upload Resume</a>
+
+<a href="/about">About</a>
+
+</nav>
+
+</header>
+
+<section class="upload-section">
+
+<h1>Upload Your Resume</h1>
+
+<form action="/analyze"
+      method="POST"
+      enctype="multipart/form-data">
+
+<label>Select Resume</label>
+
+<br><br>
+
+<input
+type="file"
+name="resume"
+accept=".pdf,.docx"
+required>
+
+<br><br>
+
+<label>Select Job Role</label>
+
+<br><br>
+
+<select
+name="job_role"
+required>
+
+<option value="Python Developer">Python Developer</option>
+
+<option value="Java Developer">Java Developer</option>
+
+<option value="Data Analyst">Data Analyst</option>
+
+<option value="AI Engineer">AI Engineer</option>
+
+</select>
+
+<br><br>
+
+<button type="submit">
+
+Analyze Resume
+
+</button>
+
+</form>
+
+</section>
+
+</body>
+
+</html>
